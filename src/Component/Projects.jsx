@@ -11,7 +11,7 @@ const Projects = () => {
           title: 'Portfolio',
           desc: 'Webelite Builders did an amazing job on our website. Their professionalism and dedication to our project were outstanding.',
           image: Portfolio,
-          live: "https://portfolio-website-4i7u6e8va-sagar-kushwahas-projects-24597f7e.vercel.app/",
+          live: "https://www.sagarprasadkushwaha.com.np/",
           github: "https://github.com/Sagar-Kushwahaa/Sagar-Portfolio"
         },
         {
