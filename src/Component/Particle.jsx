@@ -24,13 +24,14 @@ export default function Particle() {
           id="tsparticles"
           particlesLoaded={particlesLoaded}
           style={{
+            position: "fixed",
+            width: "100%",
             zIndex: -1,
-            
           }}
           options={{
             background: {
                 color: {
-                  value: "#fff",
+                  value: "transparent",
                 },
               },
             fpsLimit: 120,

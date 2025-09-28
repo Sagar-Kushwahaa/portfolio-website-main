@@ -6,7 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 const Navbar = () => {
   const [mobileMenuOpen, setmMobileMenuOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60 px-4 lg:px-0 transition-colors duration-200">
+    <header className="fixed top-0 z-50 w-full border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60 px-4 lg:px-0 transition-colors duration-200">
       <div className=" max-w-7xl mx-auto flex h-14 items-center">
         <div className="md:mr-4 flex justify-between w-full">
           <a href="/" className="mr-6 flex items-center space-x-2">
