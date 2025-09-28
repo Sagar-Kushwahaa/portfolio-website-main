@@ -21,12 +21,12 @@ import Fakestore from "../assets/Fakestore.png";
 const Skills = () => {
   return (
     <div className="relative" id="skills">
-      <div className="md:p-7 py-7 px-4 bg-muted overflow-hidden transition-colors duration-300">
+      <div className="md:p-7 py-7 px-4 bg-gray-200 dark:bg-gray-800 overflow-hidden transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <h3 className="text-2xl md:text-3xl lg:text-4xl text-center font-semibold underline underline-offset-8 text-destructive mb-4">
+          <h3 className="text-2xl md:text-3xl lg:text-4xl text-center font-semibold underline underline-offset-8 text-red-600 dark:text-red-400 mb-4">
             Skills & Expertise
           </h3>
-          <p className="text-muted-foreground text-lg text-center font-semibold max-w-4xl mx-auto mb-8">
+          <p className="text-gray-500 dark:text-gray-300 text-lg text-center font-semibold max-w-4xl mx-auto mb-8">
             A collection of my technical skills and expertise honed through
             various projects and experiences
           </p>
@@ -35,8 +35,8 @@ const Skills = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
 
             {/* Frontend Skills */}
-            <div className="bg-card border border-border rounded-lg p-6 flex flex-col gap-6 shadow-lg shadow-destructive/20 hover:shadow-xl transition-all duration-300">
-              <h3 className="text-2xl font-semibold text-destructive text-center">FRONTEND</h3>
+            <div className="bg-white dark:bg-gray-700 border border-red-200 dark:border-red-800 rounded-lg p-6 flex flex-col gap-6 shadow-lg shadow-red-300/20 hover:shadow-xl transition-all duration-300">
+              <h3 className="text-2xl font-semibold text-red-600 dark:text-red-400 text-center">FRONTEND</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                 <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
                   <img src={Html} alt="HTML" className="w-8 h-8 flex-shrink-0" />
@@ -74,8 +74,8 @@ const Skills = () => {
             </div>
 
             {/* Tools Section */}
-            <div className="bg-card border border-border rounded-lg p-6 flex flex-col gap-6 shadow-lg shadow-destructive/20 hover:shadow-xl transition-all duration-300">
-              <h3 className="text-2xl font-semibold text-destructive text-center">TOOLS</h3>
+            <div className="bg-white dark:bg-gray-700 border border-red-200 dark:border-red-800 rounded-lg p-6 flex flex-col gap-6 shadow-lg shadow-red-300/20 hover:shadow-xl transition-all duration-300">
+              <h3 className="text-2xl font-semibold text-red-600 dark:text-red-400 text-center">TOOLS</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                 <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
                   <img src={Git} alt="Git" className="w-8 h-8 flex-shrink-0" />
@@ -109,7 +109,7 @@ const Skills = () => {
                   <img src={Reacthook} alt="React Hook" className="w-8 h-8 flex-shrink-0" />
                   <span className="font-semibold text-sm">React Hook</span>
                 </div>
-                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow col-span-2">
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
                   <img src={Fakestore} alt="FakeStore API" className="w-8 h-8 flex-shrink-0" />
                   <span className="font-semibold text-sm">FakeStore API</span>
                 </div>

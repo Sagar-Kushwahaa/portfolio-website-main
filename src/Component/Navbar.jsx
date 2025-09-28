@@ -6,31 +6,31 @@ import ThemeToggle from "./ThemeToggle";
 const Navbar = () => {
   const [mobileMenuOpen, setmMobileMenuOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 lg:px-0 transition-colors duration-200">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60 px-4 lg:px-0 transition-colors duration-200">
       <div className=" max-w-7xl mx-auto flex h-14 items-center">
         <div className="md:mr-4 flex justify-between w-full">
           <a href="/" className="mr-6 flex items-center space-x-2">
             <img src={Logo} alt="" className="w-48" />
           </a>
           <nav className="md:flex hidden items-center space-x-6 text-lg font-medium">
-            <a href="#home" className="transition-colors hover:text-destructive text-foreground">
+            <a href="#home" className="transition-colors hover:text-red-500 text-gray-700 dark:text-gray-300">
               Home
             </a>
-            <a href="#about" className="transition-colors hover:text-destructive text-foreground">
+            <a href="#about" className="transition-colors hover:text-red-500 text-gray-700 dark:text-gray-300">
              About
             </a>
-            <a href="#skills" className="transition-colors hover:text-destructive text-foreground">
+            <a href="#skills" className="transition-colors hover:text-red-500 text-gray-700 dark:text-gray-300">
              Skills
             </a>
-            <a href="#projects" className="transition-colors hover:text-destructive text-foreground">
+            <a href="#projects" className="transition-colors hover:text-red-500 text-gray-700 dark:text-gray-300">
               Projects
             </a>
-            <a href="#education" className="transition-colors hover:text-destructive text-foreground">
+            <a href="#education" className="transition-colors hover:text-red-500 text-gray-700 dark:text-gray-300">
               Education
             </a>
             <a
               href="#contact"
-              className="transition-colors hover:text-destructive text-foreground"
+              className="transition-colors hover:text-red-500 text-gray-700 dark:text-gray-300"
             >
               Contact
             </a>
@@ -50,32 +50,32 @@ const Navbar = () => {
         </button>
       </div>
       {mobileMenuOpen && (
-        <div className="md:hidden bg-background border-t border-border">
+        <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
           <div className="space-y-1 px-2 pb-3 pt-2">
-          <a href="#home" className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+          <a href="#home" className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white">
               Home
             </a>
-            <a href="#about" className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+            <a href="#about" className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white">
               About
             </a>
-            <a href="#skills" className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+            <a href="#skills" className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white">
               Skills
             </a>
             <a
               href="#projects"
-              className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
+              className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
             >
               Projects
             </a>
             <a
               href="#education"
-              className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
+              className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
             >
               Education
             </a>
             <a
               href="#contact"
-              className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
+              className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
             >
               Contact
             </a>

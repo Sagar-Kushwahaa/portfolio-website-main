@@ -11,14 +11,14 @@ import NextJs from '../assets/NextJs.png'
 
 const Home = () => {
   return (
-    <section className='relative bg-background transition-colors duration-300' id="home">
+    <section className='relative bg-white dark:bg-zinc-900 transition-colors duration-300' id="home">
       <div className='max-w-7xl mx-auto'>
         <div className='flex flex-col md:flex-row items-center lg:h-[90vh] justify-between' >
             <div className='md:w-1/2 mb-8 md:mb-0 flex flex-col space-y-4 px-6 lg:px-0 lg:mt-0 mt-10'>
-               <h1 className='lg:text-6xl text-4xl font-bold lg:leading-snug text-foreground'>Hi, <br />I'm Sagar Pd. <span className='text-destructive'>Kushwaha</span></h1>
-               <p className='md:text-2xl font-bold text-xl mb-4 text-foreground'>Web Developer & Designer</p>
-               <p className='mb-4 text-muted-foreground'>I'm a passionate web developer with expertise in React, Next.js, and modern web technologies. I love creating beautiful and functional website that solve real world problems.</p>
-               <button className='bg-destructive hover:bg-destructive/90 text-primary-foreground px-4 py-3 w-max rounded-md transition-colors duration-200'><a href="https://drive.google.com/file/d/1BRKLlKiwluEAMI9ArPU3McUro1vO5n9J/view?usp=sharing" download target='_blank'>Download CV</a></button>
+               <h1 className='lg:text-6xl text-4xl font-bold lg:leading-snug text-gray-900 dark:text-white'>Hi, <br />I'm Sagar Pd. <span className='text-red-500'>Kushwaha</span></h1>
+               <p className='md:text-2xl font-bold text-xl mb-4 text-gray-800 dark:text-gray-100'>Web Developer & Designer</p>
+               <p className='mb-4 text-gray-600 dark:text-gray-300'>I'm a passionate web developer with expertise in React, Next.js, and modern web technologies. I love creating beautiful and functional website that solve real world problems.</p>
+               <button className='bg-red-500 hover:bg-red-600 text-white px-4 py-3 w-max rounded-md transition-colors duration-200'><a href="https://drive.google.com/file/d/1BRKLlKiwluEAMI9ArPU3McUro1vO5n9J/view?usp=sharing" download target='_blank'>Download CV</a></button>
             </div>
             <div className='md:w-1/2 relative flex justify-center items-end'>
                  <img src={hero} alt="" className='lg:h-[90vh] h-96'  />
