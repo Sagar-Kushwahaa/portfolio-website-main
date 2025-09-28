@@ -1,4 +1,5 @@
 import React from 'react'
+import { ThemeProvider } from './contexts/ThemeContext'
 import Navbar from './Component/Navbar'
 import Home from './Component/Home'
 import Particle from './Component/Particle'
@@ -11,17 +12,17 @@ import Footer from './Component/Footer'
 
 const App = () => {
   return (
-    <>
-    <Particle/>
-    <Navbar/>
-    <Home/>
-   <About/>
-   <Skills/>
-  <Projects/>
-  <Education/>
-  <Contact/>
-  <Footer/>
-    </>
+    <ThemeProvider>
+      <Particle/>
+      <Navbar/>
+      <Home/>
+      <About/>
+      <Skills/>
+      <Projects/>
+      <Education/>
+      <Contact/>
+      <Footer/>
+    </ThemeProvider>
   )
 }
 

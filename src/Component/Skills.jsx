@@ -21,99 +21,99 @@ import Fakestore from "../assets/Fakestore.png";
 const Skills = () => {
   return (
     <div className="relative" id="skills">
-      <div className="md:p-7 py-7 flex flex-col gap-3 bg-gray-200">
-        <h3 className="text-2xl ml-150 font-semibold underline underline-offset-8 text-red-600">
-          Skills & Expertise
-        </h3>
-        <p className="text-gray-500 text-lg ml-75 font-semibold">
-          A collection of my technical skills and expertise honed through
-          various projects and experiences
-        </p>
-        <div className="border border-red-200 rounded-lg md:p-7 py-7 w-120 h-100 ml-20  flex flex-col gap-8 mt-8 items-center shadow-lg shadow-red-300">
-          <h3 className="text-2xl font-semibold text-red-600">FRONTEND</h3>
-          <div className=" flex items-center justify-center flex-wrap gap-3">
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Html} alt="" className="w-10" />
-              <span className="font-semibold">HTML</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Css} alt="" className="w-8" />
-              <span className="font-semibold">CSS</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Javascript} alt="" className="w-10" />
-              <span className="font-semibold">Javascript</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={ReactLogo} alt="" className="w-8 rounded-full" />
-              <span className="font-semibold">React</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Tailwind} alt="" className="w-8 rounded-full" />
-              <span className="font-semibold">Tailwind Css</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Bootstrap} alt="" className="w-10" />
-              <span className="font-semibold">Bootstrap</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={NextJs} alt="" className="w-9" />
-              <span className="font-semibold">Next Js</span>
-            </div>
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Materialui} alt="" className="w-10" />
-              <span className="font-semibold">MaterialUI</span>
-            </div>
-          </div>
-        </div>
+      <div className="md:p-7 py-7 px-4 bg-gray-200 dark:bg-gray-800 overflow-hidden transition-colors duration-300">
+        <div className="max-w-7xl mx-auto">
+          <h3 className="text-2xl md:text-3xl lg:text-4xl text-center font-semibold underline underline-offset-8 text-red-600 dark:text-red-400 mb-4">
+            Skills & Expertise
+          </h3>
+          <p className="text-gray-500 dark:text-gray-300 text-lg text-center font-semibold max-w-4xl mx-auto mb-8">
+            A collection of my technical skills and expertise honed through
+            various projects and experiences
+          </p>
 
-        {/* Tools Section */}
-        <div className="border border-red-200 rounded-lg absolute inset-x-170 mt-29 md:p-7 py-7 w-120 h-100 ml-20  flex flex-col gap-8  items-center shadow-lg shadow-red-300">
-          <h3 className="text-2xl font-semibold text-red-600">Tools</h3>
-          <div className="flex items-center justify-center flex-wrap gap-3">
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Git} alt="" className="w-10" />
-              <span className="font-semibold">Git</span>
+          {/* Skills Grid Container */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+
+            {/* Frontend Skills */}
+            <div className="bg-white dark:bg-gray-700 border border-red-200 dark:border-red-800 rounded-lg p-6 flex flex-col gap-6 shadow-lg shadow-red-300 dark:shadow-red-900/50 hover:shadow-xl transition-all duration-300">
+              <h3 className="text-2xl font-semibold text-red-600 dark:text-red-400 text-center">FRONTEND</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Html} alt="HTML" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">HTML</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Css} alt="CSS" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">CSS</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Javascript} alt="JavaScript" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">JavaScript</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={ReactLogo} alt="React" className="w-8 h-8 rounded-full flex-shrink-0" />
+                  <span className="font-semibold text-sm">React</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Tailwind} alt="Tailwind CSS" className="w-8 h-8 rounded-full flex-shrink-0" />
+                  <span className="font-semibold text-sm">Tailwind</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Bootstrap} alt="Bootstrap" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Bootstrap</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={NextJs} alt="Next.js" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Next.js</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Materialui} alt="Material UI" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Material UI</span>
+                </div>
+              </div>
             </div>
 
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Github} alt="" className="w-10" />
-              <span className="font-semibold">GitHub</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Vscode} alt="" className="w-10" />
-              <span className="font-semibold">VS Code</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Vercel} alt="" className="w-10" />
-              <span className="font-semibold">Vercel</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Netlify} alt="" className="w-10" />
-              <span className="font-semibold">Netlify</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Figma} alt="" className="w-7" />
-              <span className="font-semibold">Figma</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Postman} alt="" className="w-10" />
-              <span className="font-semibold">Postman</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Reacthook} alt="" className="w-10" />
-              <span className="font-semibold">React Hook</span>
-            </div>
-
-            <div className="border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300">
-              <img src={Fakestore} alt="" className="w-10" />
-              <span className="font-semibold">FakeStore API</span>
+            {/* Tools Section */}
+            <div className="bg-white dark:bg-gray-700 border border-red-200 dark:border-red-800 rounded-lg p-6 flex flex-col gap-6 shadow-lg shadow-red-300 dark:shadow-red-900/50 hover:shadow-xl transition-all duration-300">
+              <h3 className="text-2xl font-semibold text-red-600 dark:text-red-400 text-center">TOOLS</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Git} alt="Git" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Git</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Github} alt="GitHub" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">GitHub</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Vscode} alt="VS Code" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">VS Code</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Vercel} alt="Vercel" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Vercel</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Netlify} alt="Netlify" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Netlify</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Figma} alt="Figma" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Figma</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Postman} alt="Postman" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">Postman</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow">
+                  <img src={Reacthook} alt="React Hook" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">React Hook</span>
+                </div>
+                <div className="border border-red-300 flex items-center gap-2 px-3 py-2 rounded-lg shadow-md shadow-red-300 hover:shadow-lg transition-shadow col-span-2">
+                  <img src={Fakestore} alt="FakeStore API" className="w-8 h-8 flex-shrink-0" />
+                  <span className="font-semibold text-sm">FakeStore API</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -2,8 +2,8 @@ import { Award, MapPin, Briefcase, Calendar } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
 function Education() {
-  const [visibleItems, setvisibleItems] = useState([]);
-  const [ setTimelineVisible] = useState(false);
+  const [visibleItems, setVisibleItems] = useState([]);
+  const [, setTimelineVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -13,8 +13,8 @@ function Education() {
             if (entry.target.classList.contains("timeline-item")) {
               setTimelineVisible(true);
             } else {
-              const index = parseInt(entry.target, DataTransferItem.index);
-              setvisibleItems((prev) => [...new Set([...prev, index])]);
+              const index = parseInt(entry.target.dataset.index);
+              setVisibleItems((prev) => [...new Set([...prev, index])]);
             }
           }
         });
@@ -90,7 +90,7 @@ function Education() {
           <div className="relative">
             {/* Animation Timeline */}
             <div
-              className="absolute left-8 md:left-1/2 transform md:-translate-x-1/2 w-1
+              className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-1
                 h-full bg-slate-700 rounded-full overflow-hidden"
             >
               <div
@@ -109,37 +109,31 @@ function Education() {
                   key={index}
                   className={`education-item relative flex items-center mb-20 ${
                     index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                  } transition-all duration-1000 $
-                    {visibleItems.includes(index)
-                    ? "opacity-100 translate-y-0" : 
-                    "opacity-0 translate-x-10"}`}
+                  } transition-all duration-1000 ${
+                    visibleItems.includes(index)
+                    ? "opacity-100 translate-y-0" :
+                    "opacity-0 translate-y-10"}`}
                   data-index={index}
                   style={{
-                    transitionDelay: `${index * 300 * 800}ms`,
-                    transform: visibleItems.includes(index)
-                      ? "translateY(0)"
-                      : index % 2 === 0
-                      ? "translateX(-50px) : translateY(20px)"
-                      : "translateX(50px) translateY(20px)",
+                    transitionDelay: `${index * 200}ms`,
                   }}
                 >
                   {/* Animated Timeline Dots */}
                   <div
-                    className={`absolute left-8 md:left-1/2 transform md:-translate-x-1/2
-                    w-6 h-6 bh-green-500 rounded-full border-4 border-slate-900 shadow-lg
-                    z-10 ${
+                    className={`absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2
+                    w-6 h-6 bg-green-500 rounded-full border-4 border-slate-900 shadow-lg
+                    z-10 transition-all duration-500 ${
                       visibleItems.includes(index) ? "scale-110" : "scale-0"
                     }`}
-                    style={{ transitionDelay: `${index * 300 * 1200}ms` }}
+                    style={{ transitionDelay: `${index * 400}ms` }}
                   >
-                    I
                     <div className="absolute inset-0 bg-green-500 rounded-full"></div>
-                    <div className="absolute inset-0 bg-green-400 rounded-e-full"></div>
+                    <div className="absolute inset-0 bg-green-400 rounded-full animate-pulse"></div>
                   </div>
                   {/* Content Card */}
                   <div
-                    className={`ml-20 md:ml-0 md:w-1/2 ${
-                      index % 2 === 0 ? "md:pr-12" : "md:pl-12"
+                    className={`ml-16 md:ml-0 md:w-1/2 ${
+                      index % 2 === 0 ? "md:pr-8" : "md:pl-8"
                     }`}
                   >
                     <div
@@ -252,7 +246,6 @@ function Education() {
                 </div>
               );
             })}
-            ;
           </div>
         </div>
       </div>
