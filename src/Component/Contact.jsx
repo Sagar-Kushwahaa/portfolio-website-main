@@ -65,12 +65,12 @@ const Contact = () => {
   }
 
   return (
-    <section id='contact' className='z-50 bg-gray-800 dark:bg-gray-950 relative py-10 px-5 md:px-0 transition-colors duration-300'>
+    <section id='contact' className='z-50 bg-secondary relative py-10 px-5 md:px-0 transition-colors duration-300'>
       <div className='mb-16 max-w-7xl mx-auto'>
         <div className='flex flex-col md:flex-row justify-between items-center'>
             <div className='md:w-1/2 mb-8 ml-2 md:mb-0'>
-              <h2 className='text-3xl font-bold mb-3 text-red-500 dark:text-red-400'>Get in Touch</h2>
-              <p className='mb-4 text-white/85 dark:text-gray-200'>I'm always open to new opportunities and collaboration. Feel free to reach out!</p>
+              <h2 className='text-3xl font-bold mb-3 text-destructive'>Get in Touch</h2>
+              <p className='mb-4 text-secondary-foreground/85'>I'm always open to new opportunities and collaboration. Feel free to reach out!</p>
               <div className='flex space-x-4'>
                 <a href="https://www.facebook.com/S.Kusswaha" target='_blank' className='text-foreground/60 hover:text-foreground/80'>
                 <img src={facebook} alt="" className='h-6 w-6'/></a>
@@ -85,8 +85,8 @@ const Contact = () => {
               </div>
                 <Lottie animationData={contact} className='w-[350px] mx-auto lg:w-[500px]'/>
             </div>
-            <form onSubmit={handleSubmit} className='w-full md:w-1/2 bg-gray-100 dark:bg-gray-800 rounded-lg border border-red-300 dark:border-red-600 shadow-lg shadow-red-500 dark:shadow-red-900/50 p-10 transition-colors duration-300'>
-              <h1 className='text-gray-900 dark:text-white text-4xl font-bold mb-7'>Contact Me</h1>
+            <form onSubmit={handleSubmit} className='w-full md:w-1/2 bg-card rounded-lg border border-border shadow-lg shadow-destructive/20 p-10 transition-colors duration-300'>
+              <h1 className='text-card-foreground text-4xl font-bold mb-7'>Contact Me</h1>
 
               {submitStatus === 'success' && (
                 <div className='mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded'>
@@ -101,7 +101,7 @@ const Contact = () => {
               )}
 
               <div className='mb-4'>
-                <label htmlFor="name" className='block text-sm font-medium text-gray-700 dark:text-gray-300'>Name</label>
+                <label htmlFor="name" className='block text-sm font-medium text-card-foreground'>Name</label>
                 <input
                   type="text"
                   id='name'
@@ -109,11 +109,11 @@ const Contact = () => {
                   onChange={handleInputChange}
                   placeholder='Full Name'
                   required
-                  className='mt-1 p-2 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm focus:border-red-300 dark:focus:border-red-500 focus:ring focus:ring-red-200 dark:focus:ring-red-800 focus:ring-opacity-50'
+                  className='mt-1 p-2 block w-full rounded-md border-input bg-background text-foreground shadow-sm focus:border-ring focus:ring focus:ring-ring/20 focus:ring-opacity-50'
                 />
               </div>
               <div className='mb-4'>
-                <label htmlFor="email" className='block text-sm font-medium text-gray-700 dark:text-gray-300'>Email</label>
+                <label htmlFor="email" className='block text-sm font-medium text-card-foreground'>Email</label>
                 <input
                   type="email"
                   id='email'
@@ -121,11 +121,11 @@ const Contact = () => {
                   onChange={handleInputChange}
                   placeholder='Email'
                   required
-                  className='mt-1 p-2 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm focus:border-red-300 dark:focus:border-red-500 focus:ring focus:ring-red-200 dark:focus:ring-red-800 focus:ring-opacity-50'
+                  className='mt-1 p-2 block w-full rounded-md border-input bg-background text-foreground shadow-sm focus:border-ring focus:ring focus:ring-ring/20 focus:ring-opacity-50'
                 />
               </div>
               <div className='mb-4'>
-                <label htmlFor="message" className='block text-sm font-medium text-gray-700 dark:text-gray-300'>Message</label>
+                <label htmlFor="message" className='block text-sm font-medium text-card-foreground'>Message</label>
                 <textarea
                   id='message'
                   value={formData.message}
@@ -133,7 +133,7 @@ const Contact = () => {
                   placeholder='Enter Your Message'
                   required
                   rows={5}
-                  className='mt-1 p-2 block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm focus:border-red-300 dark:focus:border-red-500 focus:ring focus:ring-red-200 dark:focus:ring-red-800 focus:ring-opacity-50'
+                  className='mt-1 p-2 block w-full rounded-md border-input bg-background text-foreground shadow-sm focus:border-ring focus:ring focus:ring-ring/20 focus:ring-opacity-50'
                 />
               </div>
               <button

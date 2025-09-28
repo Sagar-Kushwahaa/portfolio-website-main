@@ -38,10 +38,10 @@ const Projects = () => {
       ];
 
   return (
-    <section id='projects' className='relative bg-gray-300 dark:bg-gray-900 py-10 px-4 transition-colors duration-300'>
+    <section id='projects' className='relative bg-secondary py-10 px-4 transition-colors duration-300'>
       <div className='mb-16 max-w-7xl mx-auto'>
-        <h2 className='text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 underline underline-offset-9 text-center text-red-500 dark:text-red-400'>My Projects</h2>
-        <p className="text-gray-600 dark:text-gray-300 text-lg text-center font-semibold max-w-4xl mx-auto">
+        <h2 className='text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 underline underline-offset-9 text-center text-destructive'>My Projects</h2>
+        <p className="text-muted-foreground text-lg text-center font-semibold max-w-4xl mx-auto">
                 A showcase of the projects I have worked on, highlighting my skills and experience in various technologies
                </p>
         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center mt-8'>

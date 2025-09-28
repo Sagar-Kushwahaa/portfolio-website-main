@@ -9,7 +9,7 @@ function Education() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersection) {
+          if (entry.isIntersecting) {
             if (entry.target.classList.contains("timeline-item")) {
               setTimelineVisible(true);
             } else {
@@ -19,15 +19,23 @@ function Education() {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     );
-    const timelineElement = document.querySelector(".timeline-item");
-    const educationItems = document.querySelectorAll(".education-item");
 
-    if (timelineElement) observer.observe(timelineElement);
-    educationItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  });
+    // Use setTimeout to ensure DOM is ready
+    const timer = setTimeout(() => {
+      const timelineElement = document.querySelector(".timeline-item");
+      const educationItems = document.querySelectorAll(".education-item");
+
+      if (timelineElement) observer.observe(timelineElement);
+      educationItems.forEach((item) => observer.observe(item));
+    }, 100);
+
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, []);
 
   const education = [
     {
@@ -68,7 +76,7 @@ function Education() {
   return (
     <section
       id="education"
-      className="py-24 bg-slate-900 relative overflow-hidden"
+      className="py-24 bg-background relative overflow-hidden"
     >
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-72 h-72 bg-green-600/10 rounded-full blur-3xl"></div>
@@ -77,10 +85,10 @@ function Education() {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <h3 className="text-4xl md:text-5xl font-semibold underline decoration-red-500 underline-offset-8 text-white mb-6">
+          <h3 className="text-4xl md:text-5xl font-semibold underline decoration-destructive underline-offset-8 text-foreground mb-6">
             Education
           </h3>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto delay-300">
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto delay-300">
             My education has been a journey of learning and development. Here
             are the details of my academic background.
           </p>
@@ -91,15 +99,15 @@ function Education() {
             {/* Animation Timeline */}
             <div
               className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-1
-                h-full bg-slate-700 rounded-full overflow-hidden"
+                h-full bg-border rounded-full overflow-hidden"
             >
               <div
-                className={`w-full bg-gradient-to-b from-green-500 via-green-400
-                    to-green-300 rounded-full transition-all duration-2000 ease-out`}
+                className={`w-full bg-gradient-to-b from-destructive via-destructive/80
+                    to-destructive/60 rounded-full transition-all duration-2000 ease-out`}
               >
                 <div
                   className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b
-                        from-green-300 to-transparent"
+                        from-destructive/60 to-transparent"
                 ></div>
               </div>
             </div>
@@ -121,14 +129,14 @@ function Education() {
                   {/* Animated Timeline Dots */}
                   <div
                     className={`absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2
-                    w-6 h-6 bg-green-500 rounded-full border-4 border-slate-900 shadow-lg
+                    w-6 h-6 bg-destructive rounded-full border-4 border-background shadow-lg
                     z-10 transition-all duration-500 ${
                       visibleItems.includes(index) ? "scale-110" : "scale-0"
                     }`}
                     style={{ transitionDelay: `${index * 400}ms` }}
                   >
-                    <div className="absolute inset-0 bg-green-500 rounded-full"></div>
-                    <div className="absolute inset-0 bg-green-400 rounded-full animate-pulse"></div>
+                    <div className="absolute inset-0 bg-destructive rounded-full"></div>
+                    <div className="absolute inset-0 bg-destructive/80 rounded-full animate-pulse"></div>
                   </div>
                   {/* Content Card */}
                   <div
@@ -137,29 +145,29 @@ function Education() {
                     }`}
                   >
                     <div
-                      className={`bg-slate-800 p-8 rounded-2xl shadow-2xl border
-                        border-slate-700 hover:border-green-700 transition-all duration-500
-                        transform hover:scale-105 hover:shadow-red-500/20 group`}
+                      className={`bg-card p-8 rounded-2xl shadow-2xl border
+                        border-border hover:border-destructive transition-all duration-500
+                        transform hover:scale-105 hover:shadow-destructive/20 group`}
                     >
                       <div
                         className="flex item-center gap-3 mb-6 group-hover:transform
                         group-hover:scale-105 transition-all duration-300"
                       >
                         <div
-                          className="w-12 h-12 bg-green-600 rounded-lg flex
-                        item-center justify-center group-hover:bg-green-500 transition-all duration-300
+                          className="w-12 h-12 bg-destructive rounded-lg flex
+                        items-center justify-center group-hover:bg-destructive/80 transition-all duration-300
                         group-hover:rotate-6"
                         >
-                          <Briefcase className="w-6 h-6 text-white" />
+                          <Briefcase className="w-6 h-6 text-primary-foreground" />
                         </div>
                         <div>
                           <h3
-                            className="text-xl font-bold text-white
-                            group-hover:text-green-400 transition-colors duration-300"
+                            className="text-xl font-bold text-card-foreground
+                            group-hover:text-destructive transition-colors duration-300"
                           >
                             {edu.institute}
                           </h3>
-                          <div className="flex items-center gap-2 text-green-400 text-sm">
+                          <div className="flex items-center gap-2 text-destructive text-sm">
                             <Calendar className="w-4 h-4" />
                             {edu.period}
                           </div>
@@ -168,20 +176,20 @@ function Education() {
                       {/* course */}
                       <div className="mb-4">
                         <h4
-                          className="text-lg font-semibold text-green-400 mb-2
-                        group-hover:text-green-300 transition-colors duration-300"
+                          className="text-lg font-semibold text-destructive mb-2
+                        group-hover:text-destructive/80 transition-colors duration-300"
                         >
                           {edu.course}
                         </h4>
-                        <div className="flex items-center gap-2 text-green-400 text-sm">
+                        <div className="flex items-center gap-2 text-destructive text-sm">
                           <MapPin className="w-4 h-4" />
                           {edu.location}
                         </div>
                       </div>
                       {/* Description */}
                       <div
-                        className="text-gray-300 mb-6 leading-relaxed
-                        group-hover:text-white transition-all duration-300"
+                        className="text-muted-foreground mb-6 leading-relaxed
+                        group-hover:text-card-foreground transition-all duration-300"
                       >
                         {edu.description}
                       </div>
@@ -189,10 +197,10 @@ function Education() {
                       {edu.achievements && edu.achievements.length > 0 && (
                         <div className="mb-6">
                           <h5
-                            className="font-semibold text-white flex items-center gap-2
-                          group-hover:text-green-400 transition-all duration-300"
+                            className="font-semibold text-card-foreground flex items-center gap-2
+                          group-hover:text-destructive transition-all duration-300"
                           >
-                            <Award className="w-4 h-4 text-green-400" />
+                            <Award className="w-4 h-4 text-destructive" />
                             Key Achievements
                           </h5>
                           <ul className="space-y-2">
@@ -200,8 +208,8 @@ function Education() {
                               return (
                                 <li
                                   key={achindex}
-                                  className={`text-gray-300 text-sm flex
-                             item-start gap-3 group-hover:text-white transition-all duration-300`}
+                                  className={`text-muted-foreground text-sm flex
+                             items-start gap-3 group-hover:text-card-foreground transition-all duration-300`}
                                   style={{
                                     animationDelay: `${
                                       index * 300 * achindex * 200 * 1500
@@ -209,7 +217,7 @@ function Education() {
                                   }}
                                 >
                                   <span
-                                    className="w-2 h-2 bg-green-500 rounded-full mt-2
+                                    className="w-2 h-2 bg-destructive rounded-full mt-2
                              flex-shrink-0"
                                   ></span>
                                   {achv}
@@ -227,8 +235,8 @@ function Education() {
                             return (
                               <span
                                 key={skillIndex}
-                                className="bg-green-500 text-white text-xs font-semibold px-3
-                                  py-1 rounded-full transition-all duration-300 hover:bg-green-400"
+                                className="bg-destructive text-primary-foreground text-xs font-semibold px-3
+                                  py-1 rounded-full transition-all duration-300 hover:bg-destructive/80"
                                 style={{
                                   animationDelay: `${
                                     index * 300 * skillIndex * 100 * 18000
