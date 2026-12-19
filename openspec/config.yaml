@@ -1,0 +1,5 @@
+schema: spec-driven
+
+context: |
+  This repository is public. Use only approved public content and sources in planning and implementation artifacts.
+  The portfolio is published as a static site on Vercel.
