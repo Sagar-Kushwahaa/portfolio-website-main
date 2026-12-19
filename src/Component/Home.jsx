@@ -18,7 +18,7 @@ const Home = () => {
                <h1 className='lg:text-6xl text-4xl font-bold lg:leading-snug text-gray-900 dark:text-white'>Hi, <br />I'm Sagar Pd. <span className='text-red-500'>Kushwaha</span></h1>
                <p className='md:text-2xl font-bold text-xl mb-4 text-gray-800 dark:text-gray-100'>Web Developer & Designer</p>
                <p className='mb-4 text-gray-600 dark:text-gray-300'>I'm a passionate web developer with expertise in React, Next.js, and modern web technologies. I love creating beautiful and functional website that solve real world problems.</p>
-               <button className='bg-red-500 hover:bg-red-600 text-white px-4 py-3 w-max rounded-md transition-colors duration-200'><a href="https://drive.google.com/file/d/1BRKLlKiwluEAMI9ArPU3McUro1vO5n9J/view?usp=sharing" download target='_blank'>Download CV</a></button>
+               <button className='bg-red-500 hover:bg-red-600 text-white px-4 py-3 w-max rounded-md transition-colors duration-200'><a href="https://drive.google.com/file/d/1Cl-vus-YwamiFgPv615JMaX6lIIWQLXV/view?usp=sharing" download target='_blank'>Download CV</a></button>
             </div>
             <div className='md:w-1/2 relative flex justify-center items-end'>
                  <img src={hero} alt="" className='lg:h-[90vh] h-96'  />
