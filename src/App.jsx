@@ -82,23 +82,23 @@ export default function App() {
                 <a className="button button-secondary" href="#contact">Contact <ArrowRight size={17} aria-hidden="true" /></a>
               </div>
             </div>
-            <aside className="hero-context" id="about" tabIndex={-1} aria-labelledby="about-title">
-              <div className="about-heading">
-                <img
-                  className="profile-photo"
-                  src={profile.portrait}
-                  srcSet={`/profile/sagar-192.webp 192w, ${profile.portrait} 384w`}
-                  sizes="(min-width: 73.34rem) 176px, (min-width: 56.67rem) 15vw, 136px"
-                  width="384"
-                  height="384"
-                  alt={`Portrait of ${profile.name}`}
-                  decoding="async"
-                />
+            <div className="hero-context">
+              <img
+                className="profile-photo"
+                src={profile.portrait}
+                srcSet={`/profile/sagar-192.webp 192w, ${profile.portrait} 384w`}
+                sizes="(min-width: 73.34rem) 176px, (min-width: 56.67rem) 15vw, 136px"
+                width="384"
+                height="384"
+                alt={`Portrait of ${profile.name}`}
+                decoding="async"
+              />
+              <aside className="hero-about" id="about" tabIndex={-1} aria-labelledby="about-title">
                 <h2 id="about-title">About</h2>
-              </div>
-              <p>{profile.about}</p>
-              <a className="text-link" href="#experience">Work experience <ArrowRight size={16} aria-hidden="true" /></a>
-            </aside>
+                <p>{profile.about}</p>
+                <a className="text-link" href="#experience">Work experience <ArrowRight size={16} aria-hidden="true" /></a>
+              </aside>
+            </div>
           </div>
         </section>
 

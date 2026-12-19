@@ -22,7 +22,7 @@ The CSS tokens live in [src/index.css](src/index.css). Display type uses Georgia
 | --- | --- |
 | Site header | The desktop navigation becomes a native disclosure below 42 rem. Keep focus on the menu toggle after Escape and move focus to the destination after selecting a section. |
 | Page container and section heading | Stack on narrow screens. On wider screens, align the serif section heading beside the content column. Preserve the same reading order across breakpoints. |
-| Portrait | Use the approved portrait in a 136–176 px circle above the About copy. Default to grayscale and reveal color on hover on pointer devices. Ship responsive, metadata-free WebP files. |
+| Portrait | Center the circular portrait above the name on phones. Keep it above the About copy in the right column on larger screens. Default to grayscale and reveal color on hover on pointer devices. Ship responsive, metadata-free WebP files. |
 | Hero actions | Use a primary solid button for the CV and an outlined secondary button for contact. Hover and active states change color. Show a two-pixel keyboard focus outline. |
 | Experience and qualifications | Use one timeline per employer and simple rows for credentials. Allow date and result blocks to wrap below the title when space is limited. |
 | Project preview | Keep aspect ratio and visible titles. Label Demo and Source links for the project they open. Thumbnails load as needed. |

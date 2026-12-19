@@ -4,7 +4,7 @@ export const profile = {
   site: "https://www.sagarprasadkushwaha.com.np/",
   focus: "Accounting, inventory & ERP operations",
   introduction: "I handle daily accounting, stock reconciliation, and management reporting at Aarnica Processing Industries in Parwanipur, Nepal.",
-  about: "My background is in business administration. At work, I use Tally for bookkeeping, URJA ERP to track stock, and Excel to prepare management reports. I also build front-end projects with JavaScript and React.",
+  about: "I use Tally for bookkeeping, URJA ERP for stock control, and Excel for reporting. I also build front-end projects with JavaScript and React.",
   description: "Sagar Prasad Kushwaha’s portfolio. Explore his accounting, inventory and ERP work at Aarnica Processing Industries, BBA qualifications, and front-end projects.",
   cvLabel: "Download CV",
   cvUrl: "https://drive.google.com/file/d/1Cl-vus-YwamiFgPv615JMaX6lIIWQLXV/view?usp=sharing",
