@@ -88,7 +88,7 @@ export default function App() {
                   className="profile-photo"
                   src={profile.portrait}
                   srcSet={`/profile/sagar-192.webp 192w, ${profile.portrait} 384w`}
-                  sizes="(min-width: 42rem) 144px, 88px"
+                  sizes="(min-width: 73.34rem) 176px, (min-width: 56.67rem) 15vw, 136px"
                   width="384"
                   height="384"
                   alt={`Portrait of ${profile.name}`}
