@@ -83,10 +83,10 @@ const Contact = () => {
                 <a href="https://github.com/Sagar-Kushwahaa" target='_blank' className='text-foreground/60 hover:text-foreground/80'>
                 <img src={iconsgithub} alt="" className='h-6 w-6 '/></a>
               </div>
-                <Lottie animationData={contact} className='w-[350px] mx-auto lg:w-[500px]'/>
+                <Lottie animationData={contact} className='mx-auto w-full max-w-[350px] lg:max-w-[500px]'/>
             </div>
-            <form onSubmit={handleSubmit} className='w-full md:w-1/2 bg-gray-100 dark:bg-gray-800 rounded-lg border border-red-300 dark:border-red-600 shadow-lg shadow-red-500/20 p-10 transition-colors duration-300'>
-              <h1 className='text-gray-900 dark:text-white text-4xl font-bold mb-7'>Contact Me</h1>
+            <form onSubmit={handleSubmit} className='w-full md:w-1/2 bg-gray-100 dark:bg-gray-800 rounded-lg border border-red-300 dark:border-red-600 shadow-lg shadow-red-500/20 p-5 sm:p-10 transition-colors duration-300'>
+              <h3 className='text-gray-900 dark:text-white text-3xl font-bold mb-7'>Contact Me</h3>
 
               {submitStatus === 'success' && (
                 <div className='mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded'>

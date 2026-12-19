@@ -1,30 +1,34 @@
-import React from 'react'
-import GithHub from '../assets/GithHub.png'
+import Github from "../assets/GithHub.png";
 
-const Cards = ({ item }) => {
-    return (
-        <div className='border border-red-500 dark:border-red-400 rounded-lg w-full max-w-sm bg-white dark:bg-gray-800 hover:scale-105 cursor-pointer transition-all duration-300 shadow-lg hover:shadow-xl h-full flex flex-col'>
-            <div className='overflow-hidden rounded-t-lg'>
-                <img src={item.image} alt={item.title} className='w-full h-48 object-cover hover:scale-110 transition-transform duration-300' />
-            </div>
-            <div className='p-4 flex flex-col flex-grow'>
-                <h1 className='font-semibold text-xl mb-2 text-gray-800 dark:text-white'>{item.title}</h1>
-                <p className='text-gray-600 dark:text-gray-300 mb-4 flex-grow leading-relaxed'>{item.desc}</p>
-                <div className='flex flex-col sm:flex-row gap-3 mt-auto'>
-                    <button className='bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md transition-colors duration-200 flex-1'>
-                        <a href={item.live} target='_blank' rel='noopener noreferrer' className='block w-full'>Live Preview</a>
-                    </button>
-                    <button className='bg-black hover:bg-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 text-white px-4 py-2 rounded-md transition-colors duration-200 flex-1'>
-                        <a href={item.github} target='_blank' rel='noopener noreferrer' className='flex items-center justify-center gap-2 w-full'>
-                            <img src={GithHub} alt="GitHub" className='w-5 h-5'/>
-                            <span>GitHub</span>
-                        </a>
-                    </button>
-                </div>
-            </div>
-        </div>
-    )
-}
+const Cards = ({ item }) => (
+  <article className="flex h-full w-full max-w-sm flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+    <img src={item.image} alt="" loading="lazy" className="h-48 w-full object-cover object-top" />
+    <div className="flex flex-1 flex-col p-4">
+      <h3 className="text-xl font-semibold text-gray-800 dark:text-white">{item.title}</h3>
+      <p className="mb-4 mt-2 flex-1 leading-relaxed text-gray-600 dark:text-gray-300">{item.desc}</p>
+      <div className="flex flex-wrap gap-3">
+        <a
+          href={item.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Live preview of ${item.title}`}
+          className="rounded-md bg-red-600 px-4 py-2 text-center text-white transition-colors hover:bg-red-700"
+        >
+          Live Preview
+        </a>
+        <a
+          href={item.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`GitHub repository for ${item.title}`}
+          className="flex items-center gap-2 rounded-md bg-gray-900 px-4 py-2 text-white transition-colors hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600"
+        >
+          <img src={Github} alt="" className="h-5 w-5" />
+          GitHub
+        </a>
+      </div>
+    </div>
+  </article>
+);
 
-export default Cards
-
+export default Cards;

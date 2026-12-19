@@ -1,3 +1,5 @@
-# Simple Portfolio Site
-- Status: Completed
-- Remote Site: https://www.sagarprasadkushwaha.com.np/
+# Sagar Prasad Kushwaha’s Portfolio
+
+A React and Vite portfolio covering Sagar’s accounting and inventory work, education, and front-end projects.
+
+[Live portfolio](https://www.sagarprasadkushwaha.com.np/)
