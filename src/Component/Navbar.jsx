@@ -1,70 +1,80 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { profile, sections } from "../content/portfolio";
 
-const navigation = [
-  ["home", "Home"],
-  ["about", "About"],
-  ["experience", "Experience"],
-  ["education", "Education"],
-  ["skills", "Skills"],
-  ["projects", "Projects"],
-  ["contact", "Contact"],
-];
+function ThemeToggle() {
+  const [dark, setDark] = useState(false);
 
-const Navbar = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => {
+      const choice = document.documentElement.dataset.theme;
+      setDark(choice ? choice === "dark" : preference.matches);
+    };
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, []);
+
+  function toggle() {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // The chosen theme still applies when storage is unavailable.
+    }
+    setDark(!dark);
+  }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur dark:border-gray-700 dark:bg-gray-900/95">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-        <a
-          href="#home"
-          className="shrink-0 font-semibold text-gray-900 dark:text-white sm:text-lg"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          Sagar Kushwaha
-        </a>
-        <nav aria-label="Main navigation" className="hidden items-center gap-5 text-sm font-medium lg:flex">
-          {navigation.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="text-gray-700 hover:text-red-700 dark:text-gray-300 dark:hover:text-red-400">
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-3">
+    <button type="button" className="icon-button theme-control" aria-label="Dark mode" aria-pressed={dark} onClick={toggle}>
+      <Moon className="theme-moon" size={18} aria-hidden="true" />
+      <Sun className="theme-sun" size={19} aria-hidden="true" />
+    </button>
+  );
+}
+
+function NavigationLinks({ onNavigate }) {
+  return sections.map(({ id, label }) => (
+    <a href={`#${id}`} key={id} onClick={onNavigate}>{label}</a>
+  ));
+}
+
+export default function Navbar() {
+  const menu = useRef(null);
+  const toggle = useRef(null);
+
+  function navigate(event) {
+    menu.current.open = false;
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    target?.focus({ preventScroll: true });
+  }
+
+  function closeOnEscape(event) {
+    if (event.key !== "Escape" || !menu.current.open) return;
+    event.preventDefault();
+    menu.current.open = false;
+    toggle.current.focus();
+  }
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <a href="#home" className="wordmark">{profile.shortName}</a>
+        <nav aria-label="Main" className="desktop-nav"><NavigationLinks /></nav>
+        <div className="header-tools">
           <ThemeToggle />
-          <button
-            type="button"
-            className="rounded-md p-2 lg:hidden"
-            aria-label={mobileMenuOpen ? "Close main menu" : "Open main menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-          >
-            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-          </button>
+          <details className="mobile-menu" ref={menu} onKeyDown={closeOnEscape}>
+            <summary className="icon-button" ref={toggle}>
+              <span className="sr-only">Menu</span>
+              <Menu className="menu-open-icon" size={22} aria-hidden="true" />
+              <X className="menu-close-icon" size={22} aria-hidden="true" />
+            </summary>
+            <nav aria-label="Mobile" className="mobile-nav"><NavigationLinks onNavigate={navigate} /></nav>
+          </details>
         </div>
       </div>
-      <nav
-        id="mobile-navigation"
-        aria-label="Mobile navigation"
-        hidden={!mobileMenuOpen}
-        className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-gray-200 px-4 py-2 dark:border-gray-700 lg:hidden"
-      >
-        {navigation.map(([id, label]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="block rounded-md px-3 py-2 font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
     </header>
   );
-};
-
-export default Navbar;
+}

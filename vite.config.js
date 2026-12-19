@@ -1,8 +1,18 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { head } from "./scripts/metadata.mjs";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(),tailwindcss()],
-})
+  appType: "mpa",
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "portfolio-metadata",
+      transformIndexHtml(html) {
+        return html.replace("<!-- portfolio metadata -->", () => head.join("\n    "));
+      },
+    },
+  ],
+});

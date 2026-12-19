@@ -65,8 +65,8 @@ Record the current public build as the comparison baseline under the same mobile
 
 1. Capture the baseline and build the visual foundations, page, and static output on a branch.
 2. Review the Vercel preview and validate the generated HTML without JavaScript, canonical data, sitemap, robots, `llms.txt`, contact states, and asset budgets.
-3. Publish after review. Verify the production URL, current CV destination, public asset inventory, and accessibility and performance checks against the released commit.
-4. Restore the previous Vercel production deployment if a release-blocking regression appears. Any code-side follow-up should keep the Git branch and production state aligned.
+3. Keep Phase 2 on the Vercel Preview branch during review. Use a deployment-specific share link when external review is needed.
+4. When production publication is requested, verify the canonical URL, current CV destination, public assets, and release checks against the published commit.
 
 ## References
 
